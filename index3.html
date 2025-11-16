@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="shortcut icon" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9tZW5bKmO7aB7mI5pEjybnMo22paw3zvTC14rEIUS2tBWs9DCSieIKJY&s" type="image/x-icon">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reaction Time Game</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: #282c34;
+      color: white;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+    #game-box {
+      width: 300px;
+      height: 300px;
+      background-color: crimson;
+      display: none;
+      margin-top: 20px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    #start-btn {
+      padding: 10px 20px;
+      font-size: 18px;
+      border: none;
+      background-color: limegreen;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    #start-btn:hover {
+      background-color: green;
+    }
+    #result {
+      margin-top: 15px;
+      font-size: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>⚡ Reaction Time Game ⚡</h1>
+  <p>Click the box as fast as you can when it appears!</p>
+  <button id="start-btn">Start Game</button>
+  <div id="game-box"></div>
+  <p id="result"></p>
+
+  <script>
+    const startBtn = document.getElementById('start-btn');
+    const gameBox = document.getElementById('game-box');
+    const resultText = document.getElementById('result');
+    let startTime, endTime, timeout;
+
+    startBtn.addEventListener('click', () => {
+      resultText.textContent = '';
+      gameBox.style.display = 'none';
+      startBtn.disabled = true;
+      startBtn.textContent = 'Wait for it...';
+
+      const randomDelay = Math.random() * 3000 + 1000; // 1–4 seconds
+      timeout = setTimeout(() => {
+        gameBox.style.display = 'block';
+        startTime = new Date().getTime();
+      }, randomDelay);
+    });
+
+    gameBox.addEventListener('click', () => {
+      endTime = new Date().getTime();
+      const reactionTime = (endTime - startTime) / 1000;
+      resultText.textContent = `Your reaction time: ${reactionTime.toFixed(3)} seconds!`;
+      gameBox.style.display = 'none';
+      startBtn.disabled = false;
+      startBtn.textContent = 'Play Again';
+      clearTimeout(timeout);
+    });
+  </script>
+</body>
+</html>
